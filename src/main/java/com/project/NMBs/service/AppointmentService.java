@@ -26,4 +26,17 @@ public class AppointmentService {
         appointment.setStatus(status);
         return appointmentRepository.save(appointment);
     }
+
+    public Appointment updateNotes(int appointmentId, String diagnosis, String prescription, String notes, String status) {
+        Appointment appointment = appointmentRepository.findById(appointmentId)
+                .orElseThrow(() -> new RuntimeException("Appointment not found!"));
+
+        //UPDATE FIELDS
+        if (diagnosis != null) appointment.setDiagnosis(diagnosis);
+        if (diagnosis != null) appointment.setPrescription(prescription);
+        if (diagnosis != null) appointment.setNotes(notes);
+        if (diagnosis != null) appointment.setStatus(status);
+
+        return appointmentRepository.save(appointment);
+    }
 }

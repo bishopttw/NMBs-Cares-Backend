@@ -1,5 +1,6 @@
 package com.project.NMBs.controller;
 
+import com.project.NMBs.dto.NotesRequest;
 import com.project.NMBs.model.Appointment;
 import com.project.NMBs.service.AppointmentService;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -35,6 +36,24 @@ public class AppointmentController {
             @RequestParam String status) {
         try {
             Appointment updated = appointmentService.updateStatus(appointmentId, status);
+            return ResponseEntity.ok(updated);
+        } catch (RuntimeException e) {
+            return ResponseEntity.badRequest().body(e.getMessage());
+        }
+    }
+
+    @PutMapping("/notes/{appointmentId}")
+    public ResponseEntity<?> updateNotes(
+            @PathVariable int appointmentId,
+            @RequestBody NotesRequest request) {
+        try {
+            Appointment updated = appointmentService.updateNotes(
+                    appointmentId,
+                    request.getDiagnosis(),
+                    request.getPrescription(),
+                    request.getNotes(),
+                    request.getStatus()
+            );
             return ResponseEntity.ok(updated);
         } catch (RuntimeException e) {
             return ResponseEntity.badRequest().body(e.getMessage());

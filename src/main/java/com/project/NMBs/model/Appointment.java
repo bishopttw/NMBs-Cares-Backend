@@ -30,4 +30,13 @@ public class Appointment {
 
     @Column(nullable = false)
     private LocalDateTime createdAt;
+
+    @Column(columnDefinition = "TEXT")
+    private String diagnosis;
+
+    @Column(columnDefinition = "TEXT")
+    private String prescription;
+
+    @Column(columnDefinition = "TEXT")
+    private String notes;
 }
